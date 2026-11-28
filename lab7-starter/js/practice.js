@@ -37,9 +37,59 @@ console.log(ticketLabel(30));
 console.log(ticketLabel(70)); 
 
 // Task 3: Array of places
+//Places added
+const places = "Toronto, Montreal, Calgary, Edmonton, Ottawa"
+console.log("Total places:", places.length);
+console.log("Last place:", places[places.length - 1]);
+for (const place of places) {
+  console.log(place);
+}
 
 
 // Task 4: Array of objects
+//Adding objects for the cafe
+const object1 ={
+    id: 111, 
+    name: "Latte",
+    price: 4.00,
+    description: "Hot drink"
+}
+
+const object2 ={
+    id: 111, 
+    name: "Cold Brew",
+    price: 10.00,
+    description: "Hot drink"
+}
+
+const object3 ={
+    id: 111, 
+    name: "Cappuchino",
+    price: 7.00,
+    description: "Hot drink"
+}
+
+const object4 ={
+    id: 111, 
+    name: "Coffee",
+    price: 6.00,
+    description: "Hot drink"
+}
+console.log(product.title);
+
 
 
 // Task 5: Function with a loop (totalPrice)
+// Adding the sum of all prices
+function totalPrice(items) {
+  return items.reduce((sum, item) => sum + item.price, 0);
+}
+
+// Example with four objects
+const cart = [
+  { name: "Latte", price: 4.00 },
+  { name: "Cold Brew", price: 10.00 },
+  { name: "Cappuchino", price: 7.00 },
+  { name: "Coffee", price: 6.00 }
+];
+console.log(totalPrice(cart));
