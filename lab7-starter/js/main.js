@@ -1,9 +1,10 @@
 // Lab 7: Campus Cafe page (index.html). Test after each step.
 // If you use an AI tool, describe how you used it in a comment here.
+// When I got stuck and couldn't find a mistake which was affecting the page, I used AI to help me find smaller mistakes in the code
 
 // PART B: CHANGE THE PAGE
-const pageTitle = document.querySelector("h1");
-pageTitle.textContent = "Our menu";
+const pageTitle = document.getElementById("pageTitle");
+pageTitle.textContent = "Our Menu";
 
 const buttons = document.querySelectorAll(".filter-btn");
 console.log(`Filter buttons: ${buttons.length}`);
@@ -28,27 +29,36 @@ themeBtn.setAttribute("aria-pressed", goDark);
 
 
 // PART C: CARDS FROM THE ARRAY
+const tourList = document.querySelector("#tourList");
 function priceLabel(price) {
     if (price === 0) {
     return "Free";
-    } else if (price > 5) {
+    } else if (price < 5) {
         return "Under $5";
     }
     return "$" + price;
     }
 
-    // - cardHTML(item): returns the HTML for one card
-//   (col-12 md:col-6 lg:col-4, card h-100, card-body).
-//   It shows title, category, priceLabel(price) and a Save button with
-//   class "save-btn", a data-id, and aria-pressed="false".
-
-    function cardHTML(item) {
-        return '(col-12 md:col-6 lg:col-4, card h-100, card-body)';
-
+    function cardHTML(t) {
+        const isSaved = false;
+ return `
+    <div class="col-12 md:col-6 lg:col-4">
+    <div class="card h-100">
+        <div class="card-body">
+            <h5 class="card-title">${t.title}</h5>
+            <p>${t.category} · ${priceLabel(t.price)}</p>
+        
+            <button type="button" class="btn-solid theme-primary mt-auto save-btn${isSaved ? "is-saved" :""}"
+            data-id="${t.id}" aria-pressed="${isSaved}"> ${isSaved ? "Saved" : "Save"} </button>
+    </div>
+    </div>
+    </div>`;
     }
 
+    tourList.innerHTML = tours.map(cardHTML).join("");
     
-// - Draw the cards into #tourList with map and join.
+    
+
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
 
