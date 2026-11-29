@@ -33,6 +33,7 @@ const savedIds = [];
 const tourList = document.querySelector("#tourList");
 const savedCount = document.querySelector("#savedCount");
 
+// Prices for items, if 0 then "free", if less than 5 "under $5"
 function priceLabel(price) {
     if (price === 0) {
     return "Free";
@@ -42,6 +43,7 @@ function priceLabel(price) {
     return "$" + price;
     }
 
+    // Card to be shown on homepage with title, category of the item, price and save button
     function cardHTML(t) {
         const isSaved = savedIds.includes(t.id);
  return `
@@ -58,6 +60,7 @@ function priceLabel(price) {
     </div>`;
     }
 
+    // Cards: save button turned to saved, number counts for each card saved
     tourList.addEventListener("click", event => {
     const btn = event.target.closest(".save-btn");
     if (!btn) return;
@@ -75,10 +78,11 @@ function priceLabel(price) {
 
 // PART D: FILTER AND SEARCH
 
-// - #searchBox (input event) sets query. Ignore capital letters.
+//Filtering cards with filter buttons 
 let activeCategory = "All";
 let query = "";
 
+// Result for non-matching searches
     const count = document.querySelector("#count");
     function renderTours(list) {
     if (list.length === 0) {
@@ -89,6 +93,7 @@ let query = "";
     count.textContent = `Showing ${list.length} of ${tours.length} tours`;
     }
 
+// Updates whats shown
     function update() {
     const shown = tours.filter(t =>
     (activeCategory === "All" || t.category === activeCategory) &&

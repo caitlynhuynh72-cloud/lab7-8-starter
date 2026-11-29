@@ -4,6 +4,7 @@
 // Use the categories exactly as written on the buttons: Drinks, Snacks, Meals.
 // At least one item must have a price of 0.
 
+// Cafe items
 const tours = [
 { id: 1, title: "Latte", category: "Drinks", price: 4 },
 { id: 2, title: "Coffee", category: "Drinks", price: 3 },
