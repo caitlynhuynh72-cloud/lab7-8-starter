@@ -29,7 +29,10 @@ themeBtn.setAttribute("aria-pressed", goDark);
 
 
 // PART C: CARDS FROM THE ARRAY
+const savedIds = [];
 const tourList = document.querySelector("#tourList");
+const savedCount = document.querySelector("#savedCount");
+
 function priceLabel(price) {
     if (price === 0) {
     return "Free";
@@ -40,7 +43,7 @@ function priceLabel(price) {
     }
 
     function cardHTML(t) {
-        const isSaved = false;
+        const isSaved = savedIds.includes(t.id);
  return `
     <div class="col-12 md:col-6 lg:col-4">
     <div class="card h-100">
@@ -55,16 +58,66 @@ function priceLabel(price) {
     </div>`;
     }
 
-    tourList.innerHTML = tours.map(cardHTML).join("");
-    
-    
-
-// - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
-//   #savedCount always shows how many items are saved.
+    tourList.addEventListener("click", event => {
+    const btn = event.target.closest(".save-btn");
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const isSaved = btn.classList.toggle("is-saved");
+    btn.textContent = isSaved ? "Saved" : "Save";
+    btn.setAttribute("aria-pressed", isSaved);
+    if (isSaved) {
+    savedIds.push(id);
+    } else {
+    savedIds.splice(savedIds.indexOf(id), 1);
+    }
+    savedCount.textContent = savedIds.length;
+    });
 
 // PART D: FILTER AND SEARCH
-// - Two state variables: activeCategory and query.
-// - One update() function: filter the items, draw them, update #count.
-// - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
+
 // - #searchBox (input event) sets query. Ignore capital letters.
-// - #count shows "Showing 3 of 8 items". If nothing matches, show a message.
+let activeCategory = "All";
+let query = "";
+
+    const count = document.querySelector("#count");
+    function renderTours(list) {
+    if (list.length === 0) {
+    tourList.innerHTML = "<p>No items match your search.</p>";
+    } else {
+    tourList.innerHTML = list.map(cardHTML).join("");
+    }
+    count.textContent = `Showing ${list.length} of ${tours.length} tours`;
+    }
+
+    function update() {
+    const shown = tours.filter(t =>
+    (activeCategory === "All" || t.category === activeCategory) &&
+    t.title.toLowerCase().includes(query)
+    );
+    renderTours(shown);
+    }
+    update();   
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+    activeCategory = btn.dataset.category;
+    document.querySelectorAll(".filter-btn").forEach(b => {
+    const isActive = b === btn;
+    b.classList.toggle("is-active", isActive);
+    b.setAttribute("aria-pressed", isActive);
+    });
+
+    update();
+    });
+    });
+    const searchBox = document.querySelector("#searchBox");
+    searchBox.addEventListener("input", event => {
+    query = event.target.value.toLowerCase();
+    update();
+    });
+
+    searchBox.addEventListener("input", () => {
+    query = searchBox.value.trim().toLowerCase();
+    update();
+    });
+
+    update();
